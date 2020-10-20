@@ -12,6 +12,33 @@ Android 中广播分为：
 隐式广播：没有具体指定发送给哪个应用程序的广播，大多数系统广播属于隐式广播。在 Android 8.0 系统后，所有的隐式广播都不允许使用静态注册的方式来接收了，只要少数特殊的系统广播目前仍然允许使用静态注册的方式来接收。
 
 ## Kotlin
+### Lambda
+`{参数名1: 参数类型, 参数名2: 参数类型 -> 函数体}`
+
+函数体最后一行代码会自动作为 Lambda 表达式的返回值。
+
+Lambda 表达式简化过程：
+1. 当 Lambda 参数是函数的最后一个参数时，可以将 Lambda 表达式移到函数括号的后面
+  ```
+  val maxLengthFruit = list.maxBy({ fruit: String -> fruit.length })
+  ```
+  可转换成：
+  ```
+  val maxLengthFruit = list.maxBy() { fruit: String -> fruit.length }
+  ```
+2. 如果 Lambda 参数是函数的唯一一个参数的话，可以将函数的括号省略。上面的代码可以简化成：
+  ```
+  val maxLengthFruit = list.maxBy { fruit: String -> fruit.length }
+  ```
+3. 由于 Kotlin 的类型推到机制，Lambda 表达式中的参数列表在大多数情况下可以不必声明参数类型。上面的代码可以简化成：
+  ```
+  val maxLengthFruit = list.maxBy { fruit -> fruit.length }
+  ```
+4. 当 Lambda 表达式的参数列表只有一个参数时，也不必声明参数名，可以使用 `it` 关键字来替代。上面的代码可以简化成：
+  ```
+  val maxLengthFruit = list.maxBy { it.length }
+  ```
+
 ### 扩展函数
 在不修改某个类的源码的情况下，向这个类添加新的函数。<br>
 定义扩展函数在函数名前面加一个 `ClassName.` 的语法结构，就表示将该函数添加到指定类当中了。如：
@@ -51,4 +78,7 @@ operator fun plus(obj: Obj): Obj {
 * `a[b]` ==> `a.get(b)`
 * `a[b] = c` ==> `a.set(b, c)`
 * `a in b` ==> `b.contains(a)`
+### 高阶函数
+如果一个函数接收另一个函数作为参数，或者返回值的类型是另一个函数，那么该函数就成为高阶函数。
 
+高阶函数允许让函数类型的参数来决定函数的执行逻辑。
