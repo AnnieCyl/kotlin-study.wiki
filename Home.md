@@ -111,5 +111,33 @@ Lambda 表达式在底层被转换成了匿名类的实现方式，每调用一�
 内联函数只需在定义高阶函数时加上 `inline` 关键字的声明即可。
 
 Kotlin 编译器会将内联函数中的代码在编译的时候自动替换到调用它的地方，这样就不存在运行时的开销了。
-1. Kotlin 编译器会将 Lambda 表达式中的代码替换到函数类型参数调用的地方
-  
+1. Kotlin 编译器会将 Lambda 表达式中的代码替换到函数类型参数调用的地方。
+
+   ![inline_fun_1](./images/inline_fun_1.png)
+
+   此时的内联函数就相当于以下没有函数类型参数的方法了：
+
+   ```java
+   inline fun num1AndNum2(num1: Int, num2: Int): Int{
+       val result = num1 + num2
+       return result
+   }
+   ```
+
+2. 将内联函数中的全部代码替换到函数调用的地方
+
+   ![inline_fun_1](./images/inline_fun_2.png)
+
+   最终的代码就变成了如下：
+
+   ```java
+   fun main() {
+       val num1 = 100
+       val num2 = 80
+       val result = num1 + num2
+   }
+   ```
+
+   因此内联函数是可以消除 Lambda 表达式所带来的运行时开销。
+
+   
