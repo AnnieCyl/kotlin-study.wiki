@@ -113,7 +113,7 @@ Lambda 表达式在底层被转换成了匿名类的实现方式，每调用一�
 Kotlin 编译器会将内联函数中的代码在编译的时候自动替换到调用它的地方，这样就不存在运行时的开销了。
 1. Kotlin 编译器会将 Lambda 表达式中的代码替换到函数类型参数调用的地方。
 
-   ![inline_fun_1](./images/inline_fun_1.png)
+   [[images/inline_fun_1.png]]
 
    此时的内联函数就相当于以下没有函数类型参数的方法了：
 
@@ -126,7 +126,7 @@ Kotlin 编译器会将内联函数中的代码在编译的时候自动替换到�
 
 2. 将内联函数中的全部代码替换到函数调用的地方
 
-   ![inline_fun_1](./images/inline_fun_2.png)
+   [[images/inline_fun_2.png]]
 
    最终的代码就变成了如下：
 
