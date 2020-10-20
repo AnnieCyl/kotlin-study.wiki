@@ -140,4 +140,8 @@ Kotlin 编译器会将内联函数中的代码在编译的时候自动替换到�
 
    因此内联函数是可以消除 Lambda 表达式所带来的运行时开销。
 
-   
+#### noinline 与 crossinline
+如果一个高阶函数接收了两个或者更多函数类型的参数，但是我们又只想内联其中的一个 Lambda 表达式，可以使用 `noinline` 关键字，如下：
+```
+inline fun inlineTest(block1: () -> Unit, noinline block2: () -> Unit) {}
+```
