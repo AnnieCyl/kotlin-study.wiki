@@ -78,7 +78,38 @@ operator fun plus(obj: Obj): Obj {
 * `a[b]` ==> `a.get(b)`
 * `a[b] = c` ==> `a.set(b, c)`
 * `a in b` ==> `b.contains(a)`
+
 ### 高阶函数
 如果一个函数接收另一个函数作为参数，或者返回值的类型是另一个函数，那么该函数就成为高阶函数。
 
 高阶函数允许让函数类型的参数来决定函数的执行逻辑。
+
+利用高阶函数实现 `apply` 的功能（给 Lambda 表达式提供一个指定的上下文，可以连续调用同一个对象的多个方法）：
+```
+// customFun 参数的类型是 ()，表示这个参数是一个函数类型。然后在 () 前面加了“StringBuilder.”，表示这个函数类型是定义到 StringBuilder 类中，这样调用 build 时传入的 Lambda 表达式将会自动拥有 StringBuilder 的上下文。
+fun StringBuilder.build(customFun: StringBuilder.() -> Unit): StringBuilder {
+    customFun()
+    return this
+}
+
+fun main(){
+    val list = listOf("Apple", "Banana", "Orange", "Pear", "Grape")
+    val result = StringBuilder().build {
+        append("Start eating fruits.\n")
+        for (fruit in list) {
+            append(fruit).append("\n")
+        }
+        append("Ate all fruits.")
+    }
+    println(result.toString())
+}
+```
+
+### 内联函数
+Lambda 表达式在底层被转换成了匿名类的实现方式，每调用一次 Lambda 表达式都会创建一个新的匿名类实例，这会造成额外的内存和性能开销。内联函数可以将使用 Lambda 表达式带来的运行时开销完全消除。
+
+内联函数只需在定义高阶函数时加上 `inline` 关键字的声明即可。
+
+Kotlin 编译器会将内联函数中的代码在编译的时候自动替换到调用它的地方，这样就不存在运行时的开销了。
+1. Kotlin 编译器会将 Lambda 表达式中的代码替换到函数类型参数调用的地方
+  
