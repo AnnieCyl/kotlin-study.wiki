@@ -11,6 +11,14 @@ Android 中广播分为：
 
 隐式广播：没有具体指定发送给哪个应用程序的广播，大多数系统广播属于隐式广播。在 Android 8.0 系统后，所有的隐式广播都不允许使用静态注册的方式来接收了，只要少数特殊的系统广播目前仍然允许使用静态注册的方式来接收。
 
+### 持久化
+#### 文件存储
+`Context.openFileOutput()` 方法可以用于将数据存储到指定的文件中：
+* 第一个参数：文件名（不包含路径），所有文件默认存到 `/data/data/<pakage name>/files/` 目录下
+* 第二个参数：文件操作模式
+  * MODE_PRIVATE：当指定相同文件名时，所写入的内容会覆盖原文件中的内容
+  * MODE_APPEND：如果文件已存在，就往文件追加内容，不存在就创建新文件
+
 ## Kotlin
 ### Lambda
 `{参数名1: 参数类型, 参数名2: 参数类型 -> 函数体}`
@@ -51,6 +59,24 @@ fun String.lettersCount(): Int {
 ```
 val count = "ABC123ABC!@#".lettersCount()
 ```
+
+### Kotlin 标准函数
+
+* apply
+* with
+* run
+
+### Kotlin 内置扩展函数
+* use：保证在 Lambda 表达式中的代码全部执行完以后自动将外层的流关闭，这样就不需要再编写一个 `finally` 手动去关闭流了
+  ```
+  fun save(inputText: String) {
+      val output = openFileOutput("file_test", Context.MODE_APPEND)
+      val writer = BufferedWriter(OutputStreamWriter(output))
+      writer.use {
+          it.write(inputText)
+      }
+  }
+  ```
 
 ### 运算符重载
 运算符重载使用的是 operator 关键字，只要在指定函数的前面加上 operator 关键字即可。如：
@@ -188,10 +214,12 @@ fun main(){
     println("main start")
     val str = ""
 
+    println("printString begin")
     println("lambda start")
     if (s.isEmpty()) return
     println(s)
     println("lambda end")
+    println("printString end")
 
     println("main end")
 }
