@@ -140,8 +140,77 @@ Kotlin 编译器会将内联函数中的代码在编译的时候自动替换到�
 
    因此内联函数是可以消除 Lambda 表达式所带来的运行时开销。
 
-#### noinline 与 crossinline
+非内联函数只能进行局部返回，如下：
+```
+fun printString(str: String, block: (String) -> Unit) {
+    println("printString begin")
+    block(str)
+    println("printString end")
+}
+
+fun main(){
+    println("main start")
+    val str = ""
+    printString(str){ s -> 
+        println("lambda start")
+        if (s.isEmpty()) return@printString
+        println(s)
+        println("lambda end")
+    }
+    println("main end")
+}
+```
+上述代码中 lambda 表达式中不能直接使用 `return`，而必须是 `return@printString`。当传入空字符串时，只会结束 lambda 表达式的执行，然后继续 `main` 里面的代码。
+
+但是如果将 `printString` 定义成一个内联函数，就可以在 lambda 表达式中使用 `return`，不止 lambda 表达式中的代码不再执行了，连调用内联函数的外层方法也 return 了：
+```
+inline fun printString(str: String, block: (String) -> Unit) {
+    println("printString begin")
+    block(str)
+    println("printString end")
+}
+
+fun main(){
+    println("main start")
+    val str = ""
+    printString(str){ s -> 
+        println("lambda start")
+        if (s.isEmpty()) return
+        println(s)
+        println("lambda end")
+    }
+    println("main end")
+}
+```
+因为内联函数在编译的时候，lambda 表达式中的代码会替换到调用它的地方，所以上面的代码就相当于：
+```
+fun main(){
+    println("main start")
+    val str = ""
+
+    println("lambda start")
+    if (s.isEmpty()) return
+    println(s)
+    println("lambda end")
+
+    println("main end")
+}
+```
+
+#### noinline
+
 如果一个高阶函数接收了两个或者更多函数类型的参数，但是我们又只想内联其中的一个 Lambda 表达式，可以使用 `noinline` 关键字，如下：
 ```
 inline fun inlineTest(block1: () -> Unit, noinline block2: () -> Unit) {}
 ```
+#### crossinline
+
+如果在高阶函数中创建了另外的 Lambda 或者匿名类的实现，并且在这些实现中调用函数类型参数，此时将高阶函数声明成内联函数就一定会提示错误。因为内联函数的 Lambda 表达式中允许使用 `return` 关键字，和高阶函数的匿名类实现不允许使用 `return` 关键字造成冲突。使用 `crossinline` 关键字可以保证内联函数的 lambda 表达式中一定不会使用 `return` 关键字，这样冲突就不存在了。
+```
+inline fun runRunnable(crossinline block: () -> Unit) {
+    val runnable = Runnable { 
+        block()
+    }
+    runnable.run()
+}
+``` 
