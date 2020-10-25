@@ -19,6 +19,17 @@ Android 中广播分为：
   * MODE_PRIVATE：当指定相同文件名时，所写入的内容会覆盖原文件中的内容
   * MODE_APPEND：如果文件已存在，就往文件追加内容，不存在就创建新文件
 
+`Context.openFileInput()` 方法用于从文件中读取数据
+
+#### SharedPreferences
+SharedPreferences 文件都是存放在 `/data/data/<pakcage name>/shared_prefs/` 目录下。
+
+Context 类的 `getSharedPreferences()` 方法接收两个参数：
+* 第一个参数：SharedPreferences 文件名称
+* 第二个参数：操作模式，目前只有 `MODE_PRIVATE`，表示只有当前的应用程序才可以对这个 SharedPreferences 文件进行读写。
+
+Activity 类的 `getPreferences()` 方法只接收一个参数：操作模式。因为这个方法自动将当前 Activity 的类名作为 SharedPreferences 的文件名。
+
 ## Kotlin
 ### Lambda
 `{参数名1: 参数类型, 参数名2: 参数类型 -> 函数体}`
