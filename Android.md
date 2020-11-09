@@ -1,0 +1,31 @@
+# Android 学习笔记
+
+## 广播
+Android 中广播分为：
+- 标准广播：完全异步执行的广播，所有的接收者几乎同一时刻收到广播，没有先后顺序，此种广播不可被截断。
+- 有序广播：同步执行的广播，同一时刻只能有一个接收者能够收到这条广播，这个接收者处理完以后广播才会继续传递。优先级高的接收者可以截断广播，这样后面的接收者就无法收到广播了。
+
+注册广播：
+- 动态注册：在代码中注册。动态注册的 BroadcastReceiver 一定要取消注册才行。
+- 静态注册：在 AndroidManifest.xml 中注册
+
+隐式广播：没有具体指定发送给哪个应用程序的广播，大多数系统广播属于隐式广播。在 Android 8.0 系统后，所有的隐式广播都不允许使用静态注册的方式来接收了，只要少数特殊的系统广播目前仍然允许使用静态注册的方式来接收。
+
+## 持久化
+### 文件存储
+`Context.openFileOutput()` 方法可以用于将数据存储到指定的文件中：
+* 第一个参数：文件名（不包含路径），所有文件默认存到 `/data/data/<pakage name>/files/` 目录下
+* 第二个参数：文件操作模式
+  * MODE_PRIVATE：当指定相同文件名时，所写入的内容会覆盖原文件中的内容
+  * MODE_APPEND：如果文件已存在，就往文件追加内容，不存在就创建新文件
+
+`Context.openFileInput()` 方法用于从文件中读取数据
+
+### SharedPreferences
+SharedPreferences 文件都是存放在 `/data/data/<pakcage name>/shared_prefs/` 目录下。
+
+Context 类的 `getSharedPreferences()` 方法接收两个参数：
+* 第一个参数：SharedPreferences 文件名称
+* 第二个参数：操作模式，目前只有 `MODE_PRIVATE`，表示只有当前的应用程序才可以对这个 SharedPreferences 文件进行读写。
+
+Activity 类的 `getPreferences()` 方法只接收一个参数：操作模式。因为这个方法自动将当前 Activity 的类名作为 SharedPreferences 的文件名。
