@@ -29,3 +29,9 @@ Context 类的 `getSharedPreferences()` 方法接收两个参数：
 * 第二个参数：操作模式，目前只有 `MODE_PRIVATE`，表示只有当前的应用程序才可以对这个 SharedPreferences 文件进行读写。
 
 Activity 类的 `getPreferences()` 方法只接收一个参数：操作模式。因为这个方法自动将当前 Activity 的类名作为 SharedPreferences 的文件名。
+
+### SQLite 数据库
+
+SQLiteOpenHelper 是一个抽象类，需要我们创建一个自己的帮助类去继承它。
+
+数据库文件会存放在 `/data/data/<package name>/databases/` 目录下
