@@ -221,3 +221,5 @@ inline fun runRunnable(crossinline block: () -> Unit) {
     runnable.run()
 }
 ``` 
+
+`fun cvOf(vararg pairs: Pair<String, Any?>): ContentValues {}`，其中 `vararg` 对应的是 java 中的可变参数列表，`Any` 是 Kotlin 中所有类的共同基类，`Any?` 表示允许传入空值。
