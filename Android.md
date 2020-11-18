@@ -35,3 +35,9 @@ Activity 类的 `getPreferences()` 方法只接收一个参数：操作模式。
 SQLiteOpenHelper 是一个抽象类，需要我们创建一个自己的帮助类去继承它。
 
 数据库文件会存放在 `/data/data/<package name>/databases/` 目录下
+
+### ContentProvider
+
+ContentProvider 的用法一般有两种：
+* 使用现有的 ContentProvider 读取和操作相应程序中的数据
+* 创建自己的 ContentProvider，给程序的数据提供外部访问接口
