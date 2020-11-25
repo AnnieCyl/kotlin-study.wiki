@@ -41,3 +41,7 @@ SQLiteOpenHelper 是一个抽象类，需要我们创建一个自己的帮助类
 ContentProvider 的用法一般有两种：
 * 使用现有的 ContentProvider 读取和操作相应程序中的数据
 * 创建自己的 ContentProvider，给程序的数据提供外部访问接口
+
+## 多媒体
+### 通知
+通知渠道：每条通知都要属于一个对应的渠道
