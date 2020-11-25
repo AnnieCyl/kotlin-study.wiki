@@ -223,3 +223,47 @@ inline fun runRunnable(crossinline block: () -> Unit) {
 ``` 
 
 `fun cvOf(vararg pairs: Pair<String, Any?>): ContentValues {}`，其中 `vararg` 对应的是 java 中的可变参数列表，`Any` 是 Kotlin 中所有类的共同基类，`Any?` 表示允许传入空值。
+
+## 委托
+### 类委托
+
+将一个类的具体实现委托给另一个类去完成。当实现一个接口类时，大部分的方法实现可以调用已经实现了这个接口类的辅助对象的方法，少部分的方法实现由自己来重写，还可以加入一些自己独有的方法。
+
+Kotlin 中委托使用的关键字是 `by`，只需要在接口声明后面使用 `by` 关键字，再加上受委托的辅助对象，如下：
+```
+class MySet<T>(val helperSet: HashSet<T>): Set<T> by helperSet {
+    fun helloWorld() = println("Hello World")
+    override fun isEmpty() = false
+}
+```
+以上代码的意思就是：
+1. 定义了一个泛型类 MySet<T>，该类实现 Set<T> 接口类
+2. 这个泛型类接收一个参数是 HashSet<T> 对象（也是实现了 Set<T> 接口类的）
+3. 对于 Set<T> 接口类中的方法都委托给 helperSet 这个辅助对象，也就是保持跟 helperSet 中的方法实现一致
+4. MySet 类新增了一个自己定义的方法 `helloWorld()`
+5. MySet 类重写的 Set<T> 接口类的 `isEmpty()` 方法，而不用辅助对象对 `isEmpty()` 方法的实现
+
+### 委托属性
+将一个属性（字段）的具体实现委托给另一个类去实现。
+
+```
+class MyClass {
+    var p by Delegate()
+}
+
+class Delegate {
+    var propValue: Any? = null
+
+    // 第一个参数表示该 Delegate 类的委托功能可以在什么类中使用，这里写成 MyClass 表示仅可在 MyClass 类中使用
+    // 第二个参数 KProperty<*> 是 Kotlin 中的一个属性操作类，可用于获取各种属性相关的值，虽然当前场景用不到，但是必须在方法参数上进行声明。<*> 表示不知道或者不关心泛型的具体类型
+    operator fun getValue(myClass: MyClass, prop: KProperty<*>): Any? {
+        return propValue
+    }
+    operator fun setValue(myClass: MyCalss, prop: KProperty<*>, value: Any?) {
+        propValue = value
+    }
+}
+```
+以上代码将 p 属性的具体实现委托给了 Delegate 类去完成。
+* 当调用 p 属性的时候会自动调用 Delegate 类的 `getValue()` 方法
+* 当给 p 属性赋值的时候会自动调用 Delegate 类的 `setValue()` 方法
