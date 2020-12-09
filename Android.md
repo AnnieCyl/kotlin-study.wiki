@@ -45,3 +45,5 @@ ContentProvider 的用法一般有两种：
 ## 多媒体
 ### 通知
 通知渠道：每条通知都要属于一个对应的渠道
+
+Intent 倾向于立即执行某个动作，而 PendingIntent 倾向于在某个合适的时机执行某个动作，所以也可以把 PendingIntent 简单地理解为延迟执行的 Intent。 
