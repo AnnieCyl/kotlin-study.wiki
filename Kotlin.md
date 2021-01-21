@@ -288,3 +288,13 @@ if("Hello Kotlin" beginsWith "Hello") {
 1. infix 函数不能定义成顶层函数，必须是某个类的成员函数，可以使用扩展函数的方式将它定义到某个类中
 2. infix 函数必须接收且只能接收一个参数，至于参数类型是没有限制的
 ```
+
+## Thread
+
+Kotlin 提供了 `thread` 函数开启线程，如下：
+```
+thread {
+    // 编写具体的逻辑
+}
+```
+这里的 thread 是一个 Kotlin 内置的顶层函数，只需要在 Lambda 表达式中编写具体的逻辑即可，连 `start()` 方法都不用调用，thread 函数在内部都帮我们处理好了。
