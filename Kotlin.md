@@ -283,11 +283,10 @@ infix fun String.beginsWith(prefix: String) = startsWith(prefix)
 if("Hello Kotlin" beginsWith "Hello") {
     // To do something
 }
-
+```
 使用 infix 的限制：
 1. infix 函数不能定义成顶层函数，必须是某个类的成员函数，可以使用扩展函数的方式将它定义到某个类中
 2. infix 函数必须接收且只能接收一个参数，至于参数类型是没有限制的
-```
 
 ## Thread
 
