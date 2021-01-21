@@ -267,3 +267,24 @@ class Delegate {
 以上代码将 p 属性的具体实现委托给了 Delegate 类去完成。
 * 当调用 p 属性的时候会自动调用 Delegate 类的 `getValue()` 方法
 * 当给 p 属性赋值的时候会自动调用 Delegate 类的 `setValue()` 方法
+
+## infix
+
+infix 允许将函数调用时的小数点、括号等计算机相关的语法去掉，从而使用一种更接近英语的语法来编写程序，让代码看起来更具有可读性。
+
+如：
+```
+infix fun String.beginsWith(prefix: String) = startsWith(prefix)
+```
+这句代码：
+1. 给 String 类添加了一个 `beginsWith` 的扩展方法，用于判断一个字符串是否是以某个指定参数开头的，它的内部就是调用 String 类的 `startsWith` 方法。
+2. 前面加上 `infix` 关键字后，`beginsWith` 方法变成一个 infix 方法，这样除了传统的函数调用方式之外，还可以用一种特殊的语法糖格式调用 `beginsWith` 方法，如下：
+```
+if("Hello Kotlin" beginsWith "Hello") {
+    // To do something
+}
+
+使用 infix 的限制：
+1. infix 函数不能定义成顶层函数，必须是某个类的成员函数，可以使用扩展函数的方式将它定义到某个类中
+2. infix 函数必须接收且只能接收一个参数，至于参数类型是没有限制的
+```
