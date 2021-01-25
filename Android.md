@@ -51,3 +51,8 @@ Intent 倾向于立即执行某个动作，而 PendingIntent 倾向于在某个�
 开发者只能在创建通知渠道的时候为它指定初始的重要等级，通知渠道一旦创建就不能再通过代码修改了。
 
 应用关联缓存目录：SD 卡中专门用于存放当前应用缓存数据的位置，调用 getExternalCacheDir() 方法获取这个目录，路径是 /sdcard/Android/data/<package name>/cache
+
+## Service
+前台 Service：前台 Service 和普通 Service 最大的区别是，它一直会有一个正在运行的图标在系统的状态栏显示，一直保持运行状态。调用 `startForeground()` 方法以后会让 Service 变成一个前台 Service。
+
+IntentService 可以在服务执行完了以后自动停止服务
