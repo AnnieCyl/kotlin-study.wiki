@@ -297,3 +297,14 @@ thread {
 }
 ```
 这里的 thread 是一个 Kotlin 内置的顶层函数，只需要在 Lambda 表达式中编写具体的逻辑即可，连 `start()` 方法都不用调用，thread 函数在内部都帮我们处理好了。
+
+## 泛型实化
+泛型实化功能允许我们在泛型函数中获得泛型的实际类型。
+
+1. 该函数必须是内联函数
+2. 声明泛型的地方必须加上 `reified` 关键字
+```
+inline fun <reified T> getGenericType() = T::class.java
+```
+
+泛型协变和逆变？？？
