@@ -308,3 +308,37 @@ inline fun <reified T> getGenericType() = T::class.java
 ```
 
 泛型协变和逆变？？？
+
+## 协程
+线程需要依靠操作系统的调度才能实现不同线程之间的切换，协程可以仅在编程语言的层面就能实现不同协程之间的切换。协程允许我们在单线程模式下模拟多线程编程的效果，代码执行时的挂起与恢复完全是由编程语言来控制的，和操作系统无关。
+
+要使用协程功能，需要添加以下依赖库：
+```
+implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.1.1"
+implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.1.1"
+```
+
+- `GlobalScope.launch` 函数可以创建一个协程的作用域，这样传递给 `launch` 函数的代码块就是在协程中运行的了。
+- `delay()` 函数可以让当前协程延迟指定时间后再运行。它只会挂起当前协程，不会影响其他协程的运行。只能在协程的作用域或者其他挂起函数中调用。
+- `runBlocking` 函数也可以创建一个协程的作用域，它可以保证在协程作用域内的所有代码和子协程没有全部执行完成之前一直阻塞当前线程。通常只在测试环境下使用，在正式环境中使用容易产生一些性能上的问题。
+- `launch` 函数与 `GlobalScope.launch` 的区别是：
+  - 只能在协程的作用域中才能调用
+  - 会在当前协程的作用域下创建子协程。子协程的特点是如果外层作用域的协程结束了，该作用域下的所有子协程也会一同结束。
+- `suspend` 关键字可以将任意函数声明成挂起函数，挂起函数之间都是可以相互调用的，这样就能在用 `suspend` 关键字修饰的函数内部调用 `delay` 这样的挂起函数了。
+- `coroutineScope` 函数也是一个挂起函数，但是它会继承外部的协程作用域并创建一个子作用域。借助这个函数，局可以给任意的挂起函数提供协程作用域了。此外，`coroutineScope` 可以保证其作用域内的所有代码和子协程在全部执行完之前，一直阻塞当前协程。它只会阻塞当前协程，而 `runBlocking` 是会阻塞当前线程。
+- `async` 函数能够创建一个新的子协程并返回一个 Deferred 对象，要想获取 `async` 函数代码块执行的结果，只需调用 Deferred 对象的 `await()` 方法即可。
+- `withContext()` 函数强制要求指定一个线程参数。线程参数有 3 种：
+  - `Dispatchers.Default`：计算密集型任务时，开启过高的并发反而可能会影响任务的运行效率，此时可以使用此线程参数
+  - `Dispatchers.IO`：使用一种较高并发的线程策略，当要执行的代码多数时间是在阻塞和等待中，比如网络请求时，为了能够支持更高的并发数量，可以使用此线程参数
+  - `Dispatchers.Main`：表示不会开启子线程，在 Android 主线程中执行代码
+- `suspendCoroutine` 函数必须在协程作用域或挂起函数中才能调用
+
+实际项目中协程的管理比较常用的写法：
+```
+val job = Job()
+val scope = CoroutineScope(job)
+scope.launch {
+    // 处理具体的逻辑
+}
+job.cancel()
+```
