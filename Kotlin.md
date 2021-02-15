@@ -331,7 +331,7 @@ implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.1.1"
   - `Dispatchers.Default`：计算密集型任务时，开启过高的并发反而可能会影响任务的运行效率，此时可以使用此线程参数
   - `Dispatchers.IO`：使用一种较高并发的线程策略，当要执行的代码多数时间是在阻塞和等待中，比如网络请求时，为了能够支持更高的并发数量，可以使用此线程参数
   - `Dispatchers.Main`：表示不会开启子线程，在 Android 主线程中执行代码
-- `suspendCoroutine` 函数必须在协程作用域或挂起函数中才能调用
+- `suspendCoroutine` 函数必须在协程作用域或挂起函数中才能调用。它接收一个 Lambda 表达式参数，主要作用是将当前协程立即挂起，然后在一个普通的线程中执行 Lambda 表达式中的代码。
 
 实际项目中协程的管理比较常用的写法：
 ```
