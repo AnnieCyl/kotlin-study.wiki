@@ -56,3 +56,46 @@ Intent 倾向于立即执行某个动作，而 PendingIntent 倾向于在某个�
 前台 Service：前台 Service 和普通 Service 最大的区别是，它一直会有一个正在运行的图标在系统的状态栏显示，一直保持运行状态。调用 `startForeground()` 方法以后会让 Service 变成一个前台 Service。
 
 IntentService 可以在服务执行完了以后自动停止服务
+
+## Bitmap
+
+Bitmap 转 buffer 数据有以下三种方式：
+- Bitmap 转成 png 压缩格式 buffer
+- Bitmap 转成 RGBA 数据
+- Bitmap 转成 RGB 数据
+
+### Bitmap 转成 png 压缩格式 buffer
+```
+ByteArrayOutputStream baos = new ByteArrayOutputStream();
+bitmap.compress(Bitmap.CompressFormat.PNG, 100, baos);
+```
+这种方式 compress 比较耗时，调用一次需要 140ms 左右
+
+### Bitmap 转成 RGBA 数据
+```
+int size = bitmap.getByteCount();
+ByteBuffer buf = ByteBuffer.allocate(size);
+bitmap.copyPixelsToBuffer(buf);
+byte[] rgba = buf.array();
+```
+这种方式转成 buffer 耗时比较少，只需要 8ms 左右
+
+### Bitmap 转成 RGB 数据
+```
+// 先转成 RGBA
+int size = bitmap.getByteCount();
+ByteBuffer buf = ByteBuffer.allocate(size);
+bitmap.copyPixelsToBuffer(buf);
+byte[] rgba = buf.array();
+
+// 从 RGBA 转 RGB
+byte[] pixels = new byte[(rgba.length / 4) * 3];
+int count = rgba.length / 4;
+for (int i = 0; i < count; i++) {
+    pixels[i * 3] = rgba[i * 4];        //R
+    pixels[i * 3 + 1] = rgba[i * 4 + 1];    //G
+    pixels[i * 3 + 2] = rgba[i * 4 + 2];       //B
+}
+
+return pixels;
+```
